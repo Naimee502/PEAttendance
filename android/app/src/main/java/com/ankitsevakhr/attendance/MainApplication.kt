@@ -1,4 +1,4 @@
-package com.peattendance
+package com.ankitsevakhr.attendance
 
 import android.app.Application
 import com.facebook.react.PackageList

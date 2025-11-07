@@ -1,4 +1,4 @@
-package com.peattendance
+package com.ankitsevakhr.attendance
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

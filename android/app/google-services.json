@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "924077737835",
+    "firebase_url": "https://attendance2021-c6ee9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "attendance2021-c6ee9",
+    "storage_bucket": "attendance2021-c6ee9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:924077737835:android:fd777b6bdf0b030076ae2e",
+        "android_client_info": {
+          "package_name": "com.ankitsevakhr.attendance"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBf_QxUiDzSpIBNQw_SHVlEAZYy23BfV7Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
