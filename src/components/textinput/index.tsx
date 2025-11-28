@@ -66,7 +66,16 @@ const TextInput: React.FC<Props> = ({
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={[styles.inputWrapper, wrapperStyle]}>
-        {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
+        {leftIcon && (
+          <View
+            style={[
+              styles.leftIcon,
+              multiline && { top: 10 }       
+            ]}
+          >
+            {leftIcon}
+          </View>
+        )}
 
         <RNTextInput
           placeholder={placeholder}
@@ -80,7 +89,7 @@ const TextInput: React.FC<Props> = ({
               color: textColor,
               borderColor: borderColor,
               paddingLeft: leftIcon ? 40 : 10,
-              paddingRight: rightIcon || secureTextEntry ? 40 : 10, // ✅ Padding for right icon
+              paddingRight: rightIcon || secureTextEntry ? 40 : 10, 
               textAlignVertical: multiline ? 'top' : 'center',
             },
             inputStyle,

@@ -9,18 +9,21 @@ import {
   TouchableOpacity,
   Dimensions,
   Image,
+  ScrollView,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import auth from '@react-native-firebase/auth';
 import { clearUser } from '../../redux/slices/auth';
 import Button from '../../components/button';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 
 const { width, height } = Dimensions.get('window');
 
 const Home = ({ navigation }: any) => {
   const dispatch = useDispatch();
-  const user = useSelector((state:any) => state.auth.user);
+  const user = useSelector((state: any) => state.auth.user);
   const userName = user?.fullName || 'Guest';
   const [logoUri, setLogoUri] = useState<string | null>(null);
 
@@ -45,8 +48,8 @@ const Home = ({ navigation }: any) => {
         <View style={styles.welcomeBox}>
           <Image
             source={
-              logoUri 
-                ? { uri: logoUri } 
+              logoUri
+                ? { uri: logoUri }
                 : require('../../assets/images/app_logo.png') // fallback
             }
             style={styles.logo}
@@ -54,73 +57,156 @@ const Home = ({ navigation }: any) => {
           />
           <Text style={styles.welcomeText}>
             Welcome to{' '}
-             <Text style={styles.highlight}>{ userName}</Text>
+            <Text style={styles.highlight}>{userName}</Text>
           </Text>
         </View>
 
-        {role === 'admin' && (
-          <>
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate('LocationMaster')}
-            >
-              <ImageBackground
-                source={require('../../assets/images/location-master.jpg')}
-                style={styles.image}
-                imageStyle={{ borderRadius: 10 }}
-              >
-                <Text style={styles.cardText}>Location Master</Text>
-              </ImageBackground>
-            </Pressable>
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: 30 }}
+          showsVerticalScrollIndicator={false}>
 
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate('AssignLocation')}
-            >
-              <ImageBackground
-                source={require('../../assets/images/assign-location.jpg')}
-                style={styles.image}
-                imageStyle={{ borderRadius: 10 }}
+          {role === 'admin' && (
+            <>
+              <Pressable
+                style={styles.card}
+                onPress={() => navigation.navigate('LocationMaster')}
               >
-                <Text style={styles.cardText}>Assign Location</Text>
-              </ImageBackground>
-            </Pressable>
-          </>
-        )}
+                <ImageBackground
+                  source={require('../../assets/images/location-master.jpg')}
+                  style={styles.image}
+                  imageStyle={{ borderRadius: 10 }}
+                >
+                  <Text style={styles.cardText}>Location Master</Text>
+                </ImageBackground>
+              </Pressable>
 
-        { role === 'employee' &&(
-          <>
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate('AttendancePunch')}
-            >
-              <ImageBackground
-                source={require('../../assets/images/attendance.jpg')}
-                style={styles.image}
-                imageStyle={{ borderRadius: 10 }}
+              <Pressable
+                style={styles.card}
+                onPress={() => navigation.navigate('AssignLocation')}
               >
-                <Text style={styles.cardText}>Attendance</Text>
-              </ImageBackground>
-            </Pressable>
+                <ImageBackground
+                  source={require('../../assets/images/assign-location.jpg')}
+                  style={styles.image}
+                  imageStyle={{ borderRadius: 10 }}
+                >
+                  <Text style={styles.cardText}>Assign Location</Text>
+                </ImageBackground>
+              </Pressable>
+              
+              <Pressable
+                style={styles.card}
+                onPress={() => navigation.navigate('ApprovalType')}
+              >
+                <ImageBackground
+                  source={require('../../assets/images/assign-location.jpg')}
+                  style={styles.image}
+                  imageStyle={{ borderRadius: 10 }}
+                >
+                  <Text style={styles.cardText}>Approval</Text>
+                </ImageBackground>
+              </Pressable>
+            </>
+          )}
 
-            <Pressable
-              style={styles.card}
-              onPress={() => navigation.navigate('ViewAttendanceReport')}
-            >
-              <ImageBackground
-                source={require('../../assets/images/report.jpeg')}
-                style={styles.image}
-                imageStyle={{ borderRadius: 10 }}
-              >
-                <Text style={styles.cardText}>View Report</Text>
-              </ImageBackground>
-            </Pressable>
-          </>
-        )}
+         {role === 'employee' && (
+            <View style={styles.employeeSection}>
+
+              {/* Top Buttons */}
+              <View style={styles.row}>
+
+                {/* BUTTON GROUP 1 */}
+                <View style={styles.buttonWrapper}>
+                  <TouchableOpacity
+                    style={[styles.circleButton, { backgroundColor: '#F59E42' }]}
+                    onPress={() => navigation.navigate('AttendancePunch')}>
+                    <FontAwesome5 name="fingerprint" size={40} color="#FFF" />
+                  </TouchableOpacity>
+                  <Text style={styles.circleText}>Put Attendance</Text>
+                </View>
+
+                {/* BUTTON GROUP 2 */}
+                <View style={styles.buttonWrapper}>
+                  <TouchableOpacity
+                    style={[styles.circleButton, { backgroundColor: '#E94E4E' }]}
+                    onPress={() => navigation.navigate('ViewAttendanceReport')}>
+                    <MaterialCommunityIcons name="file-chart" size={40} color="#FFF" />
+                  </TouchableOpacity>
+                  <Text style={styles.circleText}>View Report</Text>
+                </View>
+
+              </View>
+
+              {/* BOX SECTION */}
+              <View style={styles.box}>
+                <View style={styles.titleWrapper}>
+                  <Text style={styles.boxTitle}>Apply Applications</Text>
+                </View>
+
+                {/* Row 1 */}
+                <View style={styles.row}>
+                  <View style={styles.buttonWrapper}>
+                    <TouchableOpacity
+                      style={[styles.circleButton, { backgroundColor: '#6AC46A' }]}
+                      onPress={() => navigation.navigate('Late')}>
+                      <MaterialCommunityIcons name="timer-sand" size={42} color="#FFF" />
+                    </TouchableOpacity>
+                    <Text style={styles.circleText}>Late</Text>
+                  </View>
+
+                  <View style={styles.buttonWrapper}>
+                    <TouchableOpacity
+                      style={[styles.circleButton, { backgroundColor: '#315ECF' }]}
+                      onPress={() => navigation.navigate('Early')}>
+                      <MaterialCommunityIcons name="alarm" size={42} color="#FFF" />
+                    </TouchableOpacity>
+                    <Text style={styles.circleText}>Early</Text>
+                  </View>
+                </View>
+
+                {/* Row 1 */}
+                <View style={styles.row}>
+                  <View style={styles.buttonWrapper}>
+                    <TouchableOpacity
+                      style={[styles.circleButton, { backgroundColor: '#673AB7' }]}
+                      onPress={() => navigation.navigate('MissingPunch')}>
+                      <FontAwesome5 name="user-clock" size={30} color="#FFF" />
+                    </TouchableOpacity>
+                    <Text style={styles.circleText}>Missing Punch</Text>
+                  </View>
+
+                  <View style={styles.buttonWrapper}>
+                    <TouchableOpacity
+                      style={[styles.circleButton, { backgroundColor: '#78D7DB' }]}
+                      onPress={() => navigation.navigate('ShiftChange')}>
+                      <MaterialCommunityIcons name="swap-horizontal-bold" size={40} color="#FFF" />
+                    </TouchableOpacity>
+                    <Text style={styles.circleText}>Shift Change</Text>
+                  </View>
+                </View>
+
+                {/* Row 2 */}
+                <View style={styles.row}>
+                  <View style={[styles.buttonWrapper, { alignItems: 'flex-start', width: '100%' }]}>
+                    <View style={{ alignItems: 'center', marginLeft: 35 }}>
+                      <TouchableOpacity
+                        style={[styles.circleButton, { backgroundColor: '#E07226' }]}
+                        onPress={() => navigation.navigate('LeaveAbsentApplication')}
+                      >
+                        <MaterialCommunityIcons name="calendar-remove" size={40} color="#FFF" />
+                      </TouchableOpacity>
+                      <Text style={styles.circleText}>Leave</Text>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+          )}
+
+        </ScrollView>
       </View>
 
       <View style={styles.logoutButton}>
-         <Button
+        <Button
           title="Logout"
           onPress={handleLogout}
           backgroundColor="#FFC107"
@@ -128,7 +214,7 @@ const Home = ({ navigation }: any) => {
           style={{ paddingVertical: 12, borderRadius: 30 }}
         />
       </View>
-     
+
     </SafeAreaView>
   );
 };
@@ -153,7 +239,7 @@ const styles = StyleSheet.create({
   logo: {
     width: 40,
     height: 40,
-    borderRadius: 25, 
+    borderRadius: 25,
     marginRight: 10,
     backgroundColor: '#fff',
   },
@@ -193,6 +279,61 @@ const styles = StyleSheet.create({
     color: '#000',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  employeeSection: {
+  marginTop: 10,
+  alignItems: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '100%',
+    marginBottom: 30,
+  },
+  buttonWrapper: {
+    alignItems: 'center',
+    width: 120, // controls spacing and alignment
+  },
+  circleButton: {
+    width: 65,
+    height: 65,
+    borderRadius: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 4,
+  },
+  circleIcon: {
+    width: 25,
+    height: 25,
+    tintColor: '#fff',
+  },
+  circleText: {
+    textAlign: 'center',
+    width: 110,
+    color: '#fff',
+    fontSize: 15,
+    marginTop: 8,
+    fontWeight: '500',
+  },
+  box: {
+    borderWidth: 2,
+    borderColor: '#fff',
+    paddingVertical: 20,
+    borderRadius: 10,
+    width: '100%',
+    marginTop: 10,
+  },
+  titleWrapper: {
+    alignSelf: 'center',
+    backgroundColor: '#003366',
+    paddingHorizontal: 20,
+    marginBottom: 20,
+  },
+  boxTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFC107',
+    textAlign: 'center',
   },
 });
 

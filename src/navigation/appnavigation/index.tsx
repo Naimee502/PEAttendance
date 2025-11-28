@@ -9,6 +9,14 @@ import AllLocation from '../../screens/alllocation';
 import AllAssignLocation from '../../screens/allassignlocation';
 import AttendancePunch from '../../screens/attendance';
 import ViewAttendanceReport from '../../screens/report';
+import MissingPunch from '../../screens/missingpunch';
+import ShiftChange from '../../screens/shiftchange';
+import ApprovalType from '../../screens/approval/approvaltype';
+import MissingPunchApproval from '../../screens/approval/MissingPunchApproval';
+import ShiftChangeApproval from '../../screens/approval/shiftChangeApproval';
+import LeaveAbsentApplication from '../../screens/leaveabsentapplication';
+import Early from '../../screens/early';
+import Late from '../../screens/late';
 
 export type AppStackParamList = {
   Home: undefined;
@@ -19,6 +27,14 @@ export type AppStackParamList = {
   AllAssignLocation: undefined;
   AttendancePunch: undefined;
   ViewAttendanceReport: undefined;
+  Early: undefined;
+  Late: undefined;
+  MissingPunch: undefined;
+  ShiftChange: undefined;
+  ApprovalType: undefined;
+  MissingPunchApproval: undefined;
+  ShiftChangeApproval: undefined;
+  LeaveAbsentApplication: undefined;
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -34,6 +50,14 @@ const AppNavigator = () => (
       <Stack.Screen name="AllAssignLocation" component={AllAssignLocation} />
       <Stack.Screen name="AttendancePunch" component={AttendancePunch} />
       <Stack.Screen name="ViewAttendanceReport" component={ViewAttendanceReport} />
+      <Stack.Screen name="Early" component={Early} />
+      <Stack.Screen name="Late" component={Late} />
+      <Stack.Screen name="MissingPunch" component={MissingPunch} />
+      <Stack.Screen name="ShiftChange" component={ShiftChange} />
+      <Stack.Screen name="ApprovalType" component={ApprovalType} />
+      <Stack.Screen name="MissingPunchApproval" component={MissingPunchApproval} />
+      <Stack.Screen name="ShiftChangeApproval" component={ShiftChangeApproval} />
+      <Stack.Screen name="LeaveAbsentApplication" component={LeaveAbsentApplication} />
     </Stack.Navigator>
   </NavigationContainer>
 );
